@@ -76,4 +76,5 @@ jobs:
         if: always() && steps.reg.outputs.id != ''
         env:
           EDGEGAP_API_TOKEN: ${{ secrets.EDGEGAP_API_TOKEN }}
-        run: curl -s -X DELETE -H "Authorization: $EDGEGAP_API_TOKEN" https://api.edgegap.com/v3/container-registry/short-lived-credentials/${{ steps.reg.outputs.id }}
+        run: |
+          curl -s -X DELETE -H "Authorization: $EDGEGAP_API_TOKEN" https://api.edgegap.com/v3/container-registry/short-lived-credentials/${{ steps.reg.outputs.id }}
